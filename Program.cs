@@ -2,58 +2,38 @@
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static void Gop(int[] nums1, int m, int[] nums2, int n)
         {
-            // Ví dụ đầu vào
-            List<int> nums1 = new List<int> { 1, 3, 5, 7 };
-            List<int> nums2 = new List<int> { 2, 4, 6 };
+            int i = m - 1, j = n - 1, k = m + n - 1;
 
-            int m = nums1.Count;
-            int n = nums2.Count;
+            while (i >= 0 && j >= 0)
+            {
+                if (nums1[i] > nums2[j])
+                    nums1[k--] = nums1[i--];
+                else
+                    nums1[k--] = nums2[j--];
+            }
 
-            // Gộp 2 danh sách
-            List<int> gop = HopNhatCacDSDaSapXep(nums1, nums2, m, n);
-
-            // Xuất kết quả
-            Console.WriteLine("Danh sách sau khi gop:");
-            foreach (int num in gop)
-                Console.Write(num + " ");
+            while (j >= 0)
+                nums1[k--] = nums2[j--];
         }
 
-        static List<int> HopNhatCacDSDaSapXep(List<int> nums1, List<int> nums2, int m, int n)
+        static void Main(string[] args)
         {
-            List<int> kq = new List<int>();
-            int i = 0, j = 0;
+            int[] nums1 = { 1, 3, 5, 0, 0, 0 };
+            int[] nums2 = { 2, 4, 6 };
+            int m = 3, n = 3;
 
-            // So sánh từng phần tử
-            while (i < m && j < n)
+            Gop(nums1, m, nums2, n);
+
+            Console.Write("Ket qua: ");
+            for (int i = 0; i < m + n; i++)
             {
-                if (nums1[i] < nums2[j])
-                {
-                    kq.Add(nums1[i]);
-                    i++;
-                }
-                else
-                {
-                    kq.Add(nums2[j]);
-                    j++;
-                }
+                Console.Write(nums1[i]);
+                if (i < m + n - 1)
+                    Console.Write(" "); 
             }
-
-            // Thêm các phần tử còn lại
-            while (i < m)
-            {
-                kq.Add(nums1[i]);
-                i++;
-            }
-
-            while (j < n)
-            {
-                kq.Add(nums2[j]);
-                j++;
-            }
-
-            return kq;
+            Console.WriteLine();
         }
     }
 }
